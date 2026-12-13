@@ -19,8 +19,34 @@
   }
   function sauver() { localStorage.setItem(CLE, JSON.stringify(decouverts)); }
 
+  // --- Calques : image fournie (DECOR.images) ou dessin SVG ---
+  const zoneImages = $("calques-images");
+  const calquesImages = {};
+  const parallaxe = []; // [élément DOM, profondeur]
+
+  function creerImage(src, profondeur, toujours) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "";
+    img.className = "layer img-layer" + (toujours ? " on" : "");
+    img.style.zIndex = Math.round(profondeur * 100);
+    zoneImages.appendChild(img);
+    parallaxe.push([img, profondeur]);
+    return img;
+  }
+  if (DECOR.fond) creerImage(DECOR.fond, 0, true);
+  for (const [id, src] of Object.entries(DECOR.images || {})) {
+    if (ELEMENTS[id]) calquesImages[id] = creerImage(src, DECOR.profondeur[id] ?? 0.5);
+  }
+  for (const [id, e] of Object.entries(ELEMENTS)) {
+    const g = e.layer && document.getElementById(e.layer);
+    if (!g) continue;
+    if (calquesImages[id]) g.remove();
+    else parallaxe.push([g, DECOR.profondeur[id] ?? 0.5]);
+  }
+
   function montrerCalque(id, animer) {
-    const calque = ELEMENTS[id].layer && document.getElementById(ELEMENTS[id].layer);
+    const calque = calquesImages[id] || (ELEMENTS[id].layer && document.getElementById(ELEMENTS[id].layer));
     if (!calque) return;
     calque.classList.add("on");
     if (animer) {
@@ -124,6 +150,36 @@
     afficherGrille();
     message.textContent = "Nouveau monde. Choisis deux éléments pour les fusionner.";
   });
+
+  // --- Parallaxe ---
+  const scene = $("scene");
+  let cibleX = 0, cibleY = 0, x = 0, y = 0;
+  function bouger() {
+    x += (cibleX - x) * 0.08;
+    y += (cibleY - y) * 0.08;
+    const echelle = scene.getBoundingClientRect().width / 800; // px écran par unité SVG
+    for (const [el, p] of parallaxe) {
+      const dx = -x * DECOR.amplitude * p, dy = -y * DECOR.amplitude * p * 0.5;
+      el.style.translate = el.tagName === "IMG" ? `${dx * echelle}px ${dy * echelle}px` : `${dx}px ${dy}px`;
+    }
+    requestAnimationFrame(bouger);
+  }
+  document.querySelector(".decor").addEventListener("pointermove", (ev) => {
+    const r = ev.currentTarget.getBoundingClientRect();
+    cibleX = ((ev.clientX - r.left) / r.width) * 2 - 1;
+    cibleY = ((ev.clientY - r.top) / r.height) * 2 - 1;
+  });
+  document.querySelector(".decor").addEventListener("pointerleave", () => { cibleX = cibleY = 0; });
+  window.addEventListener("deviceorientation", (ev) => {
+    if (ev.gamma == null) return;
+    cibleX = Math.max(-1, Math.min(1, ev.gamma / 25));
+    cibleY = Math.max(-1, Math.min(1, (ev.beta - 45) / 25));
+  });
+  // iPhone : l'accès à l'inclinaison doit être demandé après un geste de l'utilisateur
+  if (typeof DeviceOrientationEvent !== "undefined" && DeviceOrientationEvent.requestPermission) {
+    document.addEventListener("click", () => DeviceOrientationEvent.requestPermission().catch(() => {}), { once: true });
+  }
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(bouger);
 
   decouverts.forEach((id) => montrerCalque(id, false));
   afficherGrille();

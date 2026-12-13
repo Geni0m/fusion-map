@@ -96,3 +96,9 @@ main { max-width: 1000px; margin: 0 auto; padding: 12px; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* calques images (décor 2.5D) */
+.calques-images { position: absolute; inset: 0; pointer-events: none; }
+.img-layer {
+  position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover;
+}

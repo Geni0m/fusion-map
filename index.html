@@ -34,9 +34,9 @@
   </defs>
 
   <!-- fond vide (avant l'Air) -->
-  <rect width="800" height="450" fill="url(#g-vide)"/>
+  <rect x="-40" y="-40" width="880" height="530" fill="url(#g-vide)"/>
 
-  <g id="l-ciel" class="layer"><rect width="800" height="450" fill="url(#g-ciel)"/></g>
+  <g id="l-ciel" class="layer"><rect x="-40" y="-40" width="880" height="530" fill="url(#g-ciel)"/></g>
 
   <g id="l-etoiles" class="layer" fill="#fff">
     <circle cx="60" cy="40" r="1.6"/><circle cx="140" cy="25" r="1.2"/><circle cx="230" cy="55" r="1.8"/>
@@ -84,7 +84,7 @@
   </g>
 
   <g id="l-montagnes" class="layer">
-    <polygon points="-10,305 95,165 170,250 245,145 350,305" fill="#7d8597"/>
+    <polygon points="-50,305 95,165 170,250 245,145 350,305" fill="#7d8597"/>
     <polygon points="95,165 120,198 70,198" fill="#5c677d" opacity="0.4"/>
     <polygon points="245,145 280,195 210,195" fill="#5c677d" opacity="0.4"/>
   </g>
@@ -105,13 +105,13 @@
   </g>
 
   <g id="l-sol" class="layer">
-    <path d="M0 295 Q200 265 400 297 T800 288 V450 H0Z" fill="#9c7f55"/>
-    <path d="M0 340 Q250 315 520 345 T800 335 V450 H0Z" fill="#8a6d45" opacity="0.6"/>
+    <path d="M-40 297 Q200 265 400 297 T840 286 V480 H-40Z" fill="#9c7f55"/>
+    <path d="M-40 342 Q250 315 520 345 T840 333 V480 H-40Z" fill="#8a6d45" opacity="0.6"/>
   </g>
 
   <g id="l-herbe" class="layer">
-    <path d="M0 295 Q200 265 400 297 T800 288 V450 H0Z" fill="#6ab04c"/>
-    <path d="M0 340 Q250 315 520 345 T800 335 V450 H0Z" fill="#4c9a3a" opacity="0.6"/>
+    <path d="M-40 297 Q200 265 400 297 T840 286 V480 H-40Z" fill="#6ab04c"/>
+    <path d="M-40 342 Q250 315 520 345 T840 333 V480 H-40Z" fill="#4c9a3a" opacity="0.6"/>
     <g stroke="#3d7a2c" stroke-width="2" stroke-linecap="round">
       <path d="M40 420 l-3 -10 M44 420 l0 -12 M48 420 l3 -10"/><path d="M380 438 l-3 -10 M384 438 l0 -12 M388 438 l3 -10"/>
       <path d="M720 430 l-3 -10 M724 430 l0 -12 M728 430 l3 -10"/><path d="M250 360 l-3 -9 M254 360 l0 -11 M258 360 l3 -9"/>
@@ -235,6 +235,7 @@
     </g>
   </g>
 </svg>
+<div id="calques-images" class="calques-images"></div>
 <div id="annonce" class="annonce" aria-live="polite"></div>
 </section>
 
@@ -252,6 +253,7 @@
 </main>
 
 <script src="elements.js"></script>
+<script src="decor.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
