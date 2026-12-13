@@ -1,0 +1,98 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #1d2433; color: #f1f1f1;
+}
+header {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 8px; padding: 10px 16px; background: #141a26;
+}
+h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.5px; }
+.stats { display: flex; gap: 8px; align-items: center; }
+#compteur { font-weight: 600; margin-right: 6px; }
+button { font: inherit; cursor: pointer; }
+header button {
+  background: #2c3548; color: #f1f1f1; border: 1px solid #3d4862; border-radius: 8px; padding: 6px 10px;
+}
+header button:hover { background: #3a4660; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 12px; }
+
+.decor { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 24px #0008; }
+#scene { display: block; width: 100%; aspect-ratio: 16 / 9; }
+
+.layer { opacity: 0; transition: opacity 1.4s ease, transform 1.4s ease; transform: translateY(8px); pointer-events: none; }
+.layer.on { opacity: 1; transform: none; }
+#l-etoiles.on { opacity: 0.55; }
+#l-vapeur.on { opacity: 0.7; }
+#l-arcenciel.on { opacity: 0.75; }
+.layer.flash { animation: flash 1.6s ease; }
+@keyframes flash { 0% { filter: brightness(2.2) drop-shadow(0 0 8px #fff); } 100% { filter: none; } }
+
+.annonce {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%) scale(0.8);
+  background: #000a; padding: 8px 16px; border-radius: 999px; font-weight: 600;
+  opacity: 0; transition: all 0.4s ease; pointer-events: none; white-space: nowrap;
+}
+.annonce.visible { opacity: 1; transform: translateX(-50%) scale(1); }
+
+.atelier { margin-top: 14px; }
+.creuset { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.slot {
+  width: 86px; height: 86px; border-radius: 14px; border: 2px dashed #56627d; background: #252d3e;
+  color: #f1f1f1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 0.8rem; gap: 2px;
+}
+.slot .emoji { font-size: 2rem; }
+.slot.rempli { border-style: solid; border-color: #8ab4f8; }
+.resultat { border-style: solid; border-color: #3d4862; }
+.resultat.nouveau { border-color: #ffd23f; box-shadow: 0 0 16px #ffd23f88; }
+.plus { font-size: 1.6rem; color: #8a94a8; }
+.message { text-align: center; min-height: 1.4em; color: #c9d1e0; }
+.secoue { animation: secoue 0.35s; }
+@keyframes secoue { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.el {
+  background: #2c3548; border: 1px solid #3d4862; border-radius: 10px; padding: 8px 4px; color: #f1f1f1;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.85rem;
+  transition: transform 0.1s, background 0.2s;
+}
+.el .emoji { font-size: 1.7rem; }
+.el:hover { background: #3a4660; transform: translateY(-2px); }
+.el.choisi { outline: 2px solid #8ab4f8; }
+.el.recent { animation: apparait 0.6s ease; }
+@keyframes apparait { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* animations du décor */
+.derive { animation: derive 18s ease-in-out infinite alternate; }
+.derive.lent { animation-duration: 26s; }
+@keyframes derive { to { transform: translateX(40px); } }
+.gouttes { animation: pluie 0.8s linear infinite; }
+@keyframes pluie { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+.eclair { animation: eclair 4s infinite; }
+@keyframes eclair { 0%, 88%, 100% { opacity: 0; } 90%, 94% { opacity: 1; } 92% { opacity: 0.2; } }
+.vol { animation: vol 20s linear infinite; }
+@keyframes vol { from { transform: translateX(-450px); } to { transform: translateX(500px); } }
+.monte { animation: monte 4s ease-in-out infinite; }
+.monte.lent { animation-duration: 6s; }
+@keyframes monte { 0% { transform: translateY(6px); opacity: 0.4; } 50% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0.2; } }
+.lueur { animation: lueur 2s ease-in-out infinite alternate; }
+@keyframes lueur { to { stroke: #ffb703; } }
+.pales { animation: tourne 6s linear infinite; }
+@keyframes tourne { to { transform: rotate(360deg); } }
+.saut { animation: saut 3.5s ease-in-out infinite; transform-origin: 575px 395px; }
+@keyframes saut { 0%, 60%, 100% { transform: translateY(12px); opacity: 0; } 70% { opacity: 1; } 80% { transform: translateY(-14px) rotate(-15deg); opacity: 1; } 90% { transform: translateY(6px) rotate(20deg); opacity: 0; } }
+.flotte { animation: flotte 3s ease-in-out infinite alternate; }
+@keyframes flotte { to { transform: translate(10px, 2px) rotate(2deg); } }
+.scintille { animation: scintille 2s ease-in-out infinite alternate; }
+@keyframes scintille { to { opacity: 0.2; } }
+.courant { animation: scintille 1.5s ease-in-out infinite alternate; }
+
+@media (max-width: 560px) {
+  .slot { width: 70px; height: 70px; }
+  .grille { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

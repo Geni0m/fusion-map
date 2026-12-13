@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion Map</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Fusion Map</h1>
+  <div class="stats"><span id="compteur">0 / 0</span>
+    <button id="btn-indice" type="button">💡 Indice</button>
+    <button id="btn-reset" type="button">↺ Recommencer</button>
+  </div>
+</header>
+
+<main>
+<section class="decor">
+<svg id="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Paysage qui évolue avec tes découvertes">
+  <defs>
+    <linearGradient id="g-ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fb7ff"/><stop offset="1" stop-color="#d7ecff"/>
+    </linearGradient>
+    <linearGradient id="g-vide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2d42"/><stop offset="1" stop-color="#4a4e69"/>
+    </linearGradient>
+    <radialGradient id="g-soleil">
+      <stop offset="0" stop-color="#fff6b0"/><stop offset="0.6" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffb703" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g-eau" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fb3e8"/><stop offset="1" stop-color="#1e6fa8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- fond vide (avant l'Air) -->
+  <rect width="800" height="450" fill="url(#g-vide)"/>
+
+  <g id="l-ciel" class="layer"><rect width="800" height="450" fill="url(#g-ciel)"/></g>
+
+  <g id="l-etoiles" class="layer" fill="#fff">
+    <circle cx="60" cy="40" r="1.6"/><circle cx="140" cy="25" r="1.2"/><circle cx="230" cy="55" r="1.8"/>
+    <circle cx="310" cy="20" r="1.3"/><circle cx="395" cy="40" r="1.6"/><circle cx="470" cy="18" r="1.2"/>
+    <circle cx="540" cy="50" r="1.7"/><circle cx="760" cy="30" r="1.4"/><circle cx="100" cy="95" r="1.1"/>
+    <circle cx="500" cy="100" r="1.2"/><circle cx="760" cy="130" r="1.3"/>
+    <path d="M590 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z" class="scintille"/>
+  </g>
+
+  <g id="l-soleil" class="layer">
+    <circle cx="680" cy="85" r="70" fill="url(#g-soleil)"/>
+    <circle cx="680" cy="85" r="34" fill="#ffd23f"/>
+  </g>
+
+  <g id="l-arcenciel" class="layer" fill="none" stroke-width="9" opacity="0.75">
+    <path d="M170 300 A230 200 0 0 1 630 300" stroke="#e63946"/>
+    <path d="M179 300 A221 191 0 0 1 621 300" stroke="#f4a261"/>
+    <path d="M188 300 A212 182 0 0 1 612 300" stroke="#ffd23f"/>
+    <path d="M197 300 A203 173 0 0 1 603 300" stroke="#52b788"/>
+    <path d="M206 300 A194 164 0 0 1 594 300" stroke="#4895ef"/>
+    <path d="M215 300 A185 155 0 0 1 585 300" stroke="#7b2cbf"/>
+  </g>
+
+  <g id="l-nuages" class="layer" fill="#fff">
+    <g class="derive"><ellipse cx="170" cy="85" rx="55" ry="20"/><ellipse cx="195" cy="70" rx="35" ry="22"/><ellipse cx="145" cy="75" rx="28" ry="18"/></g>
+    <g class="derive lent"><ellipse cx="470" cy="60" rx="45" ry="16"/><ellipse cx="490" cy="48" rx="28" ry="17"/></g>
+  </g>
+
+  <g id="l-pluie" class="layer">
+    <g fill="#9aa5b1"><ellipse cx="300" cy="110" rx="60" ry="20"/><ellipse cx="325" cy="95" rx="38" ry="22"/><ellipse cx="275" cy="100" rx="30" ry="18"/></g>
+    <g stroke="#6fa8dc" stroke-width="2" stroke-linecap="round" class="gouttes">
+      <line x1="260" y1="130" x2="255" y2="145"/><line x1="280" y1="135" x2="275" y2="150"/><line x1="300" y1="130" x2="295" y2="145"/>
+      <line x1="320" y1="135" x2="315" y2="150"/><line x1="340" y1="130" x2="335" y2="145"/><line x1="270" y1="155" x2="265" y2="170"/>
+      <line x1="310" y1="158" x2="305" y2="173"/><line x1="330" y1="160" x2="325" y2="175"/>
+    </g>
+  </g>
+
+  <g id="l-orage" class="layer">
+    <g fill="#4a4e69"><ellipse cx="590" cy="140" rx="55" ry="20"/><ellipse cx="610" cy="125" rx="35" ry="20"/></g>
+    <path class="eclair" d="M600 155 l-14 32 h12 l-10 30 28 -40 h-13 l11 -22z" fill="#ffe066"/>
+  </g>
+
+  <g id="l-oiseaux" class="layer" fill="none" stroke="#222" stroke-width="2" stroke-linecap="round">
+    <g class="vol"><path d="M380 150 q7 -7 14 0 q7 -7 14 0"/><path d="M415 135 q5 -5 10 0 q5 -5 10 0"/><path d="M360 128 q5 -5 10 0 q5 -5 10 0"/></g>
+  </g>
+
+  <g id="l-montagnes" class="layer">
+    <polygon points="-10,305 95,165 170,250 245,145 350,305" fill="#7d8597"/>
+    <polygon points="95,165 120,198 70,198" fill="#5c677d" opacity="0.4"/>
+    <polygon points="245,145 280,195 210,195" fill="#5c677d" opacity="0.4"/>
+  </g>
+  <g id="l-neige" class="layer" fill="#fff">
+    <polygon points="95,165 118,195 106,190 96,198 85,189 73,194"/>
+    <polygon points="245,145 272,182 258,177 246,186 233,176 219,182"/>
+  </g>
+
+  <g id="l-volcan" class="layer">
+    <polygon points="500,305 595,190 640,190 740,305" fill="#6b4f3f"/>
+    <ellipse cx="617" cy="191" rx="23" ry="6" fill="#ff5400"/>
+    <path d="M612 192 q-8 30 4 50 q10 20 -2 60" stroke="#ff6d00" stroke-width="6" fill="none" stroke-linecap="round" class="lueur"/>
+  </g>
+
+  <g id="l-vapeur" class="layer" fill="#fff" opacity="0.7">
+    <g class="monte"><circle cx="617" cy="170" r="9"/><circle cx="625" cy="152" r="12"/><circle cx="612" cy="132" r="14"/></g>
+    <g class="monte lent"><circle cx="262" cy="318" r="5"/><circle cx="266" cy="306" r="7"/></g>
+  </g>
+
+  <g id="l-sol" class="layer">
+    <path d="M0 295 Q200 265 400 297 T800 288 V450 H0Z" fill="#9c7f55"/>
+    <path d="M0 340 Q250 315 520 345 T800 335 V450 H0Z" fill="#8a6d45" opacity="0.6"/>
+  </g>
+
+  <g id="l-herbe" class="layer">
+    <path d="M0 295 Q200 265 400 297 T800 288 V450 H0Z" fill="#6ab04c"/>
+    <path d="M0 340 Q250 315 520 345 T800 335 V450 H0Z" fill="#4c9a3a" opacity="0.6"/>
+    <g stroke="#3d7a2c" stroke-width="2" stroke-linecap="round">
+      <path d="M40 420 l-3 -10 M44 420 l0 -12 M48 420 l3 -10"/><path d="M380 438 l-3 -10 M384 438 l0 -12 M388 438 l3 -10"/>
+      <path d="M720 430 l-3 -10 M724 430 l0 -12 M728 430 l3 -10"/><path d="M250 360 l-3 -9 M254 360 l0 -11 M258 360 l3 -9"/>
+    </g>
+  </g>
+
+  <g id="l-champs" class="layer">
+    <polygon points="420,305 560,300 585,345 440,350" fill="#e9c46a"/>
+    <g stroke="#c9a227" stroke-width="2"><line x1="425" y1="315" x2="566" y2="311"/><line x1="430" y1="326" x2="572" y2="322"/><line x1="435" y1="338" x2="579" y2="334"/></g>
+  </g>
+
+  <g id="l-plage" class="layer"><ellipse cx="620" cy="398" rx="175" ry="52" fill="#f2d59b"/></g>
+  <g id="l-lac" class="layer">
+    <ellipse cx="620" cy="398" rx="150" ry="38" fill="url(#g-eau)"/>
+    <path d="M540 395 q10 -4 20 0 M650 410 q10 -4 20 0 M600 385 q10 -4 20 0" stroke="#bde0fe" stroke-width="2" fill="none"/>
+  </g>
+
+  <g id="l-source" class="layer">
+    <ellipse cx="262" cy="330" rx="22" ry="7" fill="url(#g-eau)"/>
+    <ellipse cx="258" cy="328" rx="8" ry="2" fill="#bde0fe"/>
+  </g>
+
+  <g id="l-riviere" class="layer">
+    <path d="M245 300 C270 330 205 355 280 390 S 370 425 345 455" stroke="url(#g-eau)" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <path d="M250 318 c10 8 0 14 -6 20 M290 395 c12 6 18 12 16 20" stroke="#bde0fe" stroke-width="2" fill="none" class="courant"/>
+  </g>
+
+  <g id="l-boue" class="layer" fill="#6d4c2f">
+    <ellipse cx="90" cy="432" rx="40" ry="9"/><ellipse cx="460" cy="440" rx="30" ry="7"/>
+  </g>
+
+  <g id="l-rochers" class="layer">
+    <polygon points="440,425 455,408 478,412 486,428" fill="#8d99ae"/>
+    <polygon points="740,345 752,330 770,334 776,348" fill="#8d99ae"/>
+    <polygon points="30,360 42,346 58,349 64,362" fill="#8d99ae"/>
+  </g>
+
+  <g id="l-pont" class="layer">
+    <path d="M250 392 Q285 368 320 392" stroke="#7f5539" stroke-width="7" fill="none"/>
+    <path d="M255 388 v-10 M270 380 v-10 M285 377 v-10 M300 380 v-10 M315 388 v-10" stroke="#7f5539" stroke-width="3"/>
+    <path d="M255 378 Q285 357 315 378" stroke="#7f5539" stroke-width="2" fill="none"/>
+  </g>
+
+  <g id="l-foret" class="layer">
+    <g fill="#2d6a4f">
+      <polygon points="20,345 40,295 60,345"/><polygon points="50,350 72,290 94,350"/><polygon points="85,345 105,300 125,345"/>
+      <polygon points="115,352 138,288 161,352"/><polygon points="150,348 170,305 190,348"/>
+    </g>
+    <g fill="#1b4332"><polygon points="35,360 55,315 75,360"/><polygon points="100,362 122,312 144,362"/></g>
+  </g>
+
+  <g id="l-arbres" class="layer">
+    <rect x="377" y="305" width="6" height="18" fill="#7f5539"/><circle cx="380" cy="298" r="16" fill="#40916c"/>
+    <rect x="707" y="320" width="6" height="20" fill="#7f5539"/><circle cx="710" cy="312" r="18" fill="#52b788"/>
+    <rect x="207" y="425" width="6" height="18" fill="#7f5539"/><circle cx="210" cy="418" r="15" fill="#40916c"/>
+  </g>
+
+  <g id="l-fleurs" class="layer">
+    <circle cx="70" cy="405" r="3" fill="#ff70a6"/><circle cx="80" cy="410" r="3" fill="#ffd60a"/><circle cx="400" cy="420" r="3" fill="#ff70a6"/>
+    <circle cx="410" cy="428" r="3" fill="#9d4edd"/><circle cx="760" cy="420" r="3" fill="#ffd60a"/><circle cx="440" cy="370" r="3" fill="#ff70a6"/>
+    <circle cx="230" cy="350" r="3" fill="#9d4edd"/>
+  </g>
+
+  <g id="l-cerf" class="layer">
+    <g transform="translate(185 352)" fill="#a0522d">
+      <ellipse cx="0" cy="0" rx="14" ry="7"/><rect x="-11" y="4" width="3" height="12"/><rect x="8" y="4" width="3" height="12"/>
+      <rect x="11" y="-12" width="4" height="12"/><ellipse cx="16" cy="-13" rx="6" ry="4"/>
+      <path d="M14 -16 l-3 -8 M14 -20 l-5 -2 M18 -16 l3 -8 M20 -20 l4 -2" stroke="#5c3d2e" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <g id="l-maison" class="layer">
+    <rect x="120" y="372" width="40" height="30" fill="#f4e1c1"/><polygon points="114,374 140,352 166,374" fill="#bc4749"/>
+    <rect x="135" y="385" width="10" height="17" fill="#7f5539"/><rect x="124" y="380" width="8" height="8" fill="#a8dadc"/>
+  </g>
+
+  <g id="l-village" class="layer">
+    <rect x="60" y="395" width="34" height="26" fill="#f4e1c1"/><polygon points="55,397 77,378 99,397" fill="#9c6644"/>
+    <rect x="175" y="385" width="30" height="24" fill="#f4e1c1"/><polygon points="170,387 190,370 210,387" fill="#bc4749"/>
+    <rect x="105" y="415" width="36" height="25" fill="#f4e1c1"/><polygon points="100,417 123,398 146,417" fill="#9c6644"/>
+    <rect x="72" y="405" width="7" height="7" fill="#a8dadc"/><rect x="185" y="393" width="7" height="7" fill="#a8dadc"/>
+  </g>
+
+  <g id="l-chateau" class="layer">
+    <g transform="translate(330 232)" fill="#adb5bd">
+      <rect x="0" y="20" width="60" height="40"/><rect x="-6" y="5" width="16" height="55"/><rect x="50" y="5" width="16" height="55"/>
+      <path d="M-6 5 h4 v-5 h4 v5 h4 v-5 h4 v5" /><path d="M50 5 h4 v-5 h4 v5 h4 v-5 h4 v5"/>
+      <rect x="23" y="40" width="14" height="20" fill="#495057"/><polygon points="58,-12 58,0 70,-6" fill="#e63946"/>
+      <line x1="58" y1="-12" x2="58" y2="5" stroke="#495057" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <g id="l-moulin" class="layer">
+    <polygon points="520,330 530,282 540,282 550,330" fill="#f4e1c1"/>
+    <polygon points="525,288 535,270 545,288" fill="#9c6644"/>
+    <g class="pales" style="transform-origin:535px 285px">
+      <rect x="533" y="245" width="4" height="80" fill="#6c584c"/><rect x="495" y="283" width="80" height="4" fill="#6c584c"/>
+    </g>
+  </g>
+
+  <g id="l-bois" class="layer" fill="#9c6644" stroke="#6c584c" stroke-width="1">
+    <circle cx="170" cy="405" r="4"/><circle cx="178" cy="405" r="4"/><circle cx="186" cy="405" r="4"/><circle cx="174" cy="398" r="4"/><circle cx="182" cy="398" r="4"/>
+  </g>
+
+  <g id="l-humain" class="layer">
+    <g transform="translate(230 400)">
+      <circle cx="0" cy="-22" r="5" fill="#f1c27d"/><rect x="-5" y="-17" width="10" height="14" rx="3" fill="#457b9d"/>
+      <rect x="-5" y="-3" width="4" height="11" fill="#1d3557"/><rect x="1" y="-3" width="4" height="11" fill="#1d3557"/>
+    </g>
+  </g>
+
+  <g id="l-poisson" class="layer">
+    <g class="saut"><path d="M560 392 q12 -14 24 0 l7 -6 v12 l-7 -6 q-12 14 -24 0z" fill="#f4a261"/></g>
+  </g>
+
+  <g id="l-bateau" class="layer">
+    <g class="flotte">
+      <path d="M640 392 h50 l-9 12 h-32z" fill="#7f5539"/>
+      <line x1="665" y1="392" x2="665" y2="352" stroke="#6c584c" stroke-width="2"/>
+      <polygon points="667,354 667,388 690,388" fill="#fff"/>
+    </g>
+  </g>
+</svg>
+<div id="annonce" class="annonce" aria-live="polite"></div>
+</section>
+
+<section class="atelier">
+  <div class="creuset">
+    <button id="slot-a" class="slot" type="button">?</button>
+    <span class="plus">+</span>
+    <button id="slot-b" class="slot" type="button">?</button>
+    <span class="plus">=</span>
+    <div id="resultat" class="slot resultat">…</div>
+  </div>
+  <p id="message" class="message">Choisis deux éléments pour les fusionner.</p>
+  <div id="grille" class="grille"></div>
+</section>
+</main>
+
+<script src="elements.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
