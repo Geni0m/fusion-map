@@ -4,19 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fusion Map</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
   <h1>Fusion Map</h1>
-  <div class="stats"><span id="compteur">0 / 0</span>
-    <button id="btn-indice" type="button">💡 Indice</button>
-    <button id="btn-reset" type="button">↺ Recommencer</button>
+  <div class="stats"><div class="compteurs"><span id="compteur">0 / 0</span><span id="compteur-combos"></span></div>
+    <button id="btn-indice" type="button" aria-label="Indice">💡<span class="mot"> Indice</span></button>
+    <button id="btn-reset" type="button" aria-label="Recommencer">↺<span class="mot"> Recommencer</span></button>
   </div>
 </header>
 
 <main>
+<div class="haut">
 <section class="decor">
+<div id="monde" class="monde">
+<div class="zone" data-zone="vallee">
 <svg id="scene" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Paysage qui évolue avec tes découvertes">
   <defs>
     <linearGradient id="g-ciel" x1="0" y1="0" x2="0" y2="1">
@@ -155,6 +158,23 @@
     <path d="M255 378 Q285 357 315 378" stroke="#7f5539" stroke-width="2" fill="none"/>
   </g>
 
+  <g id="l-metal" class="layer">
+    <path d="M282 312 v-22 q17 -20 34 0 v22z" fill="#2b2d42"/>
+    <path d="M280 313 v-24 h38 v24 M280 289 q19 -20 38 0" stroke="#7f5539" stroke-width="5" fill="none"/>
+    <g fill="#dfe7ee" stroke="#6c7a89" stroke-width="1.2">
+      <polygon points="322,314 326,305 342,305 346,314"/><polygon points="345,314 349,305 365,305 369,314"/><polygon points="333,305 337,296 353,296 357,305"/>
+    </g>
+    <path class="scintille" d="M347 289 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2z" fill="#fff"/>
+  </g>
+
+  <g id="l-energie" class="layer">
+    <g class="lueur-energie">
+      <circle cx="455" cy="262" r="24" fill="#fff3a3" opacity="0.5"/><circle cx="455" cy="262" r="13" fill="#ffe066"/>
+      <path d="M458 250 l-10 14 h7 l-4 11 12 -15 h-7z" fill="#e07a00"/>
+      <path d="M429 250 l-9 -3 5 -4 -9 -5 M481 250 l9 -3 -5 -4 9 -5 M431 276 l-9 4 5 4 -8 5 M479 276 l9 4 -5 4 8 5" stroke="#fff3a3" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
   <g id="l-foret" class="layer">
     <g fill="#2d6a4f">
       <polygon points="20,345 40,295 60,345"/><polygon points="50,350 72,290 94,350"/><polygon points="85,345 105,300 125,345"/>
@@ -216,6 +236,18 @@
     <circle cx="170" cy="405" r="4"/><circle cx="178" cy="405" r="4"/><circle cx="186" cy="405" r="4"/><circle cx="174" cy="398" r="4"/><circle cx="182" cy="398" r="4"/>
   </g>
 
+  <g id="l-poussiere" class="layer">
+    <g class="derive" fill="#d8c3a0" stroke="#b39a72" stroke-width="1">
+      <circle cx="640" cy="332" r="9"/><circle cx="654" cy="325" r="12"/><circle cx="670" cy="332" r="9"/>
+      <circle cx="626" cy="338" r="3"/><circle cx="684" cy="327" r="3"/><circle cx="690" cy="337" r="2"/>
+    </g>
+  </g>
+
+  <g id="l-outil" class="layer"><g transform="translate(597 -16)">
+    <path d="M155 434 h34 q-3 8 -12 8 v6 h7 v5 h-26 v-5 h7 v-6 q-8 0 -10 -8z" fill="#495057"/>
+    <g transform="rotate(-28 180 425)"><rect x="178" y="410" width="4" height="24" fill="#9c6644"/><rect x="171" y="405" width="18" height="9" rx="2" fill="#adb5bd" stroke="#6c757d"/></g>
+  </g></g>
+
   <g id="l-humain" class="layer">
     <g transform="translate(230 400)">
       <circle cx="0" cy="-22" r="5" fill="#f1c27d"/><rect x="-5" y="-17" width="10" height="14" rx="3" fill="#457b9d"/>
@@ -235,25 +267,33 @@
     </g>
   </g>
 </svg>
-<div id="calques-images" class="calques-images"></div>
+<div class="calques-images"></div>
+</div>
+</div>
 <div id="annonce" class="annonce" aria-live="polite"></div>
 </section>
 
+<div class="creuset">
+  <button id="slot-a" class="slot" type="button" aria-label="Premier élément">?</button>
+  <span class="plus">+</span>
+  <button id="slot-b" class="slot" type="button" aria-label="Second élément">?</button>
+  <span class="plus">=</span>
+  <div id="resultat" class="slot resultat">…</div>
+</div>
+<p id="message" class="message" aria-live="polite">Choisis deux éléments pour les fusionner.</p>
+<nav id="zones" class="zones" aria-label="Zones du monde"></nav>
+</div>
+
 <section class="atelier">
-  <div class="creuset">
-    <button id="slot-a" class="slot" type="button">?</button>
-    <span class="plus">+</span>
-    <button id="slot-b" class="slot" type="button">?</button>
-    <span class="plus">=</span>
-    <div id="resultat" class="slot resultat">…</div>
-  </div>
-  <p id="message" class="message">Choisis deux éléments pour les fusionner.</p>
+  <input id="recherche" class="recherche" type="search" placeholder="Rechercher un élément…" aria-label="Rechercher un élément" autocomplete="off">
   <div id="grille" class="grille"></div>
+  <p class="legende">✓ : plus rien à découvrir avec cet élément. Grisé : déjà essayé avec l'élément choisi.</p>
 </section>
 </main>
 
-<script src="elements.js"></script>
-<script src="decor.js"></script>
-<script src="game.js"></script>
+<script src="elements.js?v=2"></script>
+<script src="recettes.js?v=2"></script>
+<script src="decor.js?v=2"></script>
+<script src="game.js?v=2"></script>
 </body>
 </html>
